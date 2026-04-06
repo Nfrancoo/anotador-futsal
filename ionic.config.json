@@ -1,0 +1,7 @@
+{
+  "name": "AnotadorFutsal",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
