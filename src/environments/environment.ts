@@ -3,7 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  supabaseUrl: 'https://xelwycaatiipyupztddf.supabase.co',
+  supabaseKey: 'sb_publishable_EDONTwVhnya1yxV_v--4Cg_voeX9CA_'
 };
 
 /*

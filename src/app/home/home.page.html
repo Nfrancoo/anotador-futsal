@@ -1,20 +1,64 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Futsal Manager - Inicio</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<ion-content color="dark" class="ion-padding">
+  
+  <div class="panel-gestion">
+    <ion-button color="success" expand="block" class="btn-main" (click)="mostrarAlertaPartido()">
+      <ion-icon name="football-outline" slot="start"></ion-icon>
+      Programar Partido
+    </ion-button>
+    
+    <ion-button color="tertiary" expand="block" class="btn-main" (click)="mostrarAlertaJugador()">
+      <ion-icon name="person-add-outline" slot="start"></ion-icon>
+      Agregar Jugador
+    </ion-button>
   </div>
+
+  <h2 class="seccion-titulo">Próximos Partidos</h2>
+  <hr class="divisor">
+
+  <div class="grid-partidos" *ngIf="partidos.length > 0; else noPartidos">
+    
+    <ion-card class="partido-card" *ngFor="let partido of partidos" (click)="irAlAnotador(partido)">
+      
+      <div class="card-torneo-header">
+        <span class="fecha-badge">{{ partido.fecha_torneo }}</span>
+        <span class="fecha-date">{{ partido.fecha_creacion | date:'dd/MM/yyyy' }}</span>
+      </div>
+
+      <div class="match-container">
+        <div class="equipo local">
+          <img src="https://ui-avatars.com/api/?name=M&background=4db6ac&color=fff&rounded=true&size=128" alt="Modelo" class="escudo">
+          <span class="nombre-equipo">MODELO</span>
+        </div>
+
+        <div class="vs-container">
+          <span class="vs-text">VS</span>
+        </div>
+
+        <div class="equipo visitante">
+          <img [src]="'https://ui-avatars.com/api/?name=' + partido.rival + '&background=ffb74d&color=000&rounded=true&size=128'" alt="Rival" class="escudo">
+          <span class="nombre-equipo">{{ partido.rival | uppercase }}</span>
+        </div>
+      </div>
+
+      <div class="card-action">
+        <ion-icon name="play-circle"></ion-icon> INICIAR ANOTADOR
+      </div>
+
+    </ion-card>
+  </div>
+
+  <ng-template #noPartidos>
+    <div class="empty-state">
+      <ion-icon name="calendar-clear-outline"></ion-icon>
+      <p>No hay partidos programados.</p>
+      <p class="sub-text">Tocá "Programar Partido" para empezar.</p>
+    </div>
+  </ng-template>
+
 </ion-content>

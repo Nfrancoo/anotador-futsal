@@ -1,0 +1,39 @@
+.convocatoria-container {
+  padding: 10px;
+}
+
+.instruccion {
+  text-align: center;
+  color: #aaa;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.header-posicion {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #ffb74d; // Naranja
+  border-bottom: 1px solid #333;
+  margin-top: 15px;
+}
+
+.lista-oscura {
+  background: transparent;
+  
+  ion-item {
+    --background: transparent;
+    --border-color: #333;
+    
+    .numero {
+      color: #888;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+  }
+}
+
+.btn-confirmar {
+  margin: 10px;
+  font-weight: bold;
+  height: 50px;
+}

@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Convocar vs {{ rival }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="dark">
+  <div class="convocatoria-container">
+    <p class="instruccion">Seleccioná los jugadores que van a participar en el partido.</p>
+
+    <ion-list-header color="dark" class="header-posicion">Arqueros</ion-list-header>
+    <ion-list lines="full" class="lista-oscura">
+      <ion-item *ngFor="let j of plantel.arqueros" color="dark">
+        <ion-label>
+          <span class="numero">#{{j.numero || '-'}}</span> {{ j.jugador }}
+        </ion-label>
+        <ion-toggle slot="end" color="success" [checked]="j.citado" (ionChange)="toggleJugador(j, $event)"></ion-toggle>
+      </ion-item>
+    </ion-list>
+
+    <ion-list-header color="dark" class="header-posicion">Cierres</ion-list-header>
+    <ion-list lines="full" class="lista-oscura">
+      <ion-item *ngFor="let j of plantel.cierres" color="dark">
+        <ion-label>
+          <span class="numero">#{{j.numero || '-'}}</span> {{ j.jugador }}
+        </ion-label>
+        <ion-toggle slot="end" color="success" [checked]="j.citado" (ionChange)="toggleJugador(j, $event)"></ion-toggle>
+      </ion-item>
+    </ion-list>
+
+    <ion-list-header color="dark" class="header-posicion">Alas</ion-list-header>
+    <ion-list lines="full" class="lista-oscura">
+      <ion-item *ngFor="let j of plantel.alas" color="dark">
+        <ion-label>
+          <span class="numero">#{{j.numero || '-'}}</span> {{ j.jugador }}
+        </ion-label>
+        <ion-toggle slot="end" color="success" [checked]="j.citado" (ionChange)="toggleJugador(j, $event)"></ion-toggle>
+      </ion-item>
+    </ion-list>
+
+    <ion-list-header color="dark" class="header-posicion">Pívots</ion-list-header>
+    <ion-list lines="full" class="lista-oscura">
+      <ion-item *ngFor="let j of plantel.pivots" color="dark">
+        <ion-label>
+          <span class="numero">#{{j.numero || '-'}}</span> {{ j.jugador }}
+        </ion-label>
+        <ion-toggle slot="end" color="success" [checked]="j.citado" (ionChange)="toggleJugador(j, $event)"></ion-toggle>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar color="dark">
+    <ion-button expand="block" color="warning" class="btn-confirmar" (click)="confirmarConvocatoria()">
+      Confirmar Citados e Ir al Partido
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

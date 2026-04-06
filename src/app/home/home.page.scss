@@ -1,27 +1,163 @@
-#container {
-  text-align: center;
+/* home.page.scss */
 
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+ion-content {
+  --background: #121212;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.panel-gestion {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  
+  .btn-main {
+    flex: 1;
+    height: 55px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    --border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  }
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+.seccion-titulo {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  padding-left: 5px;
+}
 
-  color: #8c8c8c;
+.divisor {
+  border-top: 2px solid #333;
+  margin-bottom: 20px;
+}
 
+.grid-partidos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* === NUEVO ESTILO DE TARJETA DEPORTIVA === */
+.partido-card {
+  background: #1e1e1e;
+  border-radius: 12px;
   margin: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+
+  &:active {
+    transform: scale(0.97);
+    background: #252525;
+  }
+
+  .card-torneo-header {
+    background: #2a2a2a;
+    padding: 8px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+
+    .fecha-badge {
+      background: #4db6ac;
+      color: #000;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .fecha-date {
+      color: #888;
+      font-size: 0.85rem;
+    }
+  }
+
+  .match-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 15px;
+  }
+
+  .equipo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40%; // Para que ocupen lo mismo a cada lado
+
+    .escudo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 2px solid #333;
+      object-fit: cover;
+    }
+
+    .nombre-equipo {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      text-align: center;
+      line-height: 1.1;
+    }
+  }
+
+  .vs-container {
+    width: 20%;
+    text-align: center;
+    
+    .vs-text {
+      color: #555;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+  }
+
+  .card-action {
+    background: #ffb74d; // Naranja de tu cartón
+    color: #000;
+    text-align: center;
+    padding: 12px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    ion-icon {
+      font-size: 1.3rem;
+    }
+  }
 }
 
-#container a {
-  text-decoration: none;
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  text-align: center;
+  color: #666;
+
+  ion-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    color: #444;
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin: 5px 0;
+  }
+
+  .sub-text {
+    font-size: 1rem;
+    opacity: 0.7;
+  }
 }

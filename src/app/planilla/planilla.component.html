@@ -1,0 +1,121 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-button color="warning" (click)="guardarYSalir()">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        Volver
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Anotador Futsal - Modo Partido</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="dark">
+  <div class="tablet-layout">
+    
+    <div class="panel-jugadores">
+      <div class="panel-titulo">SELECCIONAR JUGADOR</div>
+      <ion-list lines="none" class="lista-jugadores">
+        
+        <ion-item button class="jugador-item" 
+                  *ngFor="let jugador of jugadores"
+                  (click)="seleccionarJugador(jugador)"
+                  [class.seleccionado]="jugadorSeleccionado?.id === jugador.id">
+          <div class="jugador-numero">#{{jugador.numero}}</div> 
+          <ion-label class="jugador-nombre">{{ jugador.jugador }}</ion-label>
+        </ion-item>
+        
+      </ion-list>
+    </div>
+
+    <div class="panel-acciones">
+      
+      <div style="text-align: center; margin-bottom: 10px; font-weight: bold;">
+        <span *ngIf="jugadorSeleccionado" style="color: #ffb74d; font-size: 1.2rem;">
+          Anotando a: {{ jugadorSeleccionado.jugador | uppercase }}
+        </span>
+        <span *ngIf="!jugadorSeleccionado" style="color: #888; font-size: 1.1rem;">
+          Seleccioná un jugador de la lista
+        </span>
+      </div>
+
+      <div class="marcador-container">
+        <div class="equipo-box modelo">
+          <span class="nombre">MODELO</span>
+          <span class="score">{{ marcador.modelo }}</span>
+        </div>
+        <div class="vs-box">VS</div>
+        <div class="equipo-box rival" (click)="registrarGolRival()">
+          <span class="nombre">RIVAL</span>
+          <span class="score">{{ marcador.rival }}</span>
+          <span class="hint">(Tocar para sumar)</span>
+        </div>
+      </div>
+
+      <div class="selector-tiempo">
+        <ion-segment value="t1" mode="ios" (ionChange)="cambiarTiempo($event)">
+          <ion-segment-button value="t1">
+            <ion-label>1er Tiempo</ion-label>
+            <div class="mini-stats">Goles: {{estadisticasEquipo.t1.goles}} | Faltas: {{estadisticasEquipo.t1.faltas}}</div>
+          </ion-segment-button>
+          <ion-segment-button value="t2">
+            <ion-label>2do Tiempo</ion-label>
+            <div class="mini-stats">Goles: {{estadisticasEquipo.t2.goles}} | Faltas: {{estadisticasEquipo.t2.faltas}}</div>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+
+      <div class="grid-botones">
+        <button class="btn-accion btn-gol" (click)="registrarAccion('goles')">
+          <span class="btn-texto">GOL</span>
+          <span class="btn-numero">
+            {{ jugadorSeleccionado ? (flagTiempo ? jugadorSeleccionado.estadisticas.t2.goles : jugadorSeleccionado.estadisticas.t1.goles) : '-' }}
+          </span>
+        </button>
+        
+        <button class="btn-accion btn-remate-arco" (click)="registrarAccion('rematesArco')">
+          <span class="btn-texto">REMATE AL ARCO</span>
+          <span class="btn-numero">
+            {{ jugadorSeleccionado ? (flagTiempo ? jugadorSeleccionado.estadisticas.t2.rematesArco : jugadorSeleccionado.estadisticas.t1.rematesArco) : '-' }}
+          </span>
+        </button>
+        
+        <button class="btn-accion btn-remate-desv" (click)="registrarAccion('rematesDesviados')">
+          <span class="btn-texto">REMATE AFUERA</span>
+          <span class="btn-numero">
+            {{ jugadorSeleccionado ? (flagTiempo ? jugadorSeleccionado.estadisticas.t2.rematesDesviados : jugadorSeleccionado.estadisticas.t1.rematesDesviados) : '-' }}
+          </span>
+        </button>
+
+        <button class="btn-accion btn-recuperada" (click)="registrarAccion('recuperadas')">
+          <span class="btn-texto">PELOTA RECUPERADA</span>
+          <span class="btn-numero">
+            {{ jugadorSeleccionado ? (flagTiempo ? jugadorSeleccionado.estadisticas.t2.recuperadas : jugadorSeleccionado.estadisticas.t1.recuperadas) : '-' }}
+          </span>
+        </button>
+        
+        <button class="btn-accion btn-perdida" (click)="registrarAccion('perdidas')">
+          <span class="btn-texto">PELOTA PERDIDA</span>
+          <span class="btn-numero">
+            {{ jugadorSeleccionado ? (flagTiempo ? jugadorSeleccionado.estadisticas.t2.perdidas : jugadorSeleccionado.estadisticas.t1.perdidas) : '-' }}
+          </span>
+        </button>
+        
+        <button class="btn-accion btn-gol-contra" (click)="registrarAccion('golesContra')">
+          <span class="btn-texto">GOLES E/C</span>
+          <span class="btn-numero">
+            {{ jugadorSeleccionado ? (flagTiempo ? jugadorSeleccionado.estadisticas.t2.golesContra : jugadorSeleccionado.estadisticas.t1.golesContra) : '-' }}
+          </span>
+        </button>
+
+        <button class="btn-accion btn-faltas" (click)="registrarAccion('faltas')">
+          <span class="btn-texto">FALTAS</span>
+          <span class="btn-numero">
+            {{ jugadorSeleccionado ? (flagTiempo ? jugadorSeleccionado.estadisticas.t2.faltas : jugadorSeleccionado.estadisticas.t1.faltas) : '-' }}
+          </span>
+        </button>
+      </div>
+      
+    </div>
+  </div>
+</ion-content>
